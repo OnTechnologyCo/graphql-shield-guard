@@ -1,0 +1,22 @@
+directive @auth(requires: String!) on FIELD_DEFINITION
+directive @cost(weight: Int!) on FIELD_DEFINITION
+
+type User {
+  id: ID!
+  displayName: String!
+  friends(first: Int = 20, after: String): [User!]! @cost(weight: 5)
+}
+
+input UpdateProfileInput {
+  displayName: String!
+}
+
+type Query {
+  me: User @auth(requires: "USER")
+  users(first: Int = 20, after: String): [User!]! @auth(requires: "ADMIN") @cost(weight: 10)
+}
+
+type Mutation {
+  updateProfile(input: UpdateProfileInput!): User! @auth(requires: "USER")
+  deleteUser(id: ID!): Boolean! @auth(requires: "ADMIN")
+}

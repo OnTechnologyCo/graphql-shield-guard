@@ -1,0 +1,23 @@
+scalar JSON
+
+type User {
+  id: ID!
+  email: String!
+  passwordHash: String!
+  friends: [User!]!
+  oldHandle: String @deprecated
+}
+
+input PatchUserInput {
+  payload: JSON!
+}
+
+type Query {
+  users: [User!]!
+  debugDump: String
+}
+
+type Mutation {
+  deleteUser(id: ID!): Boolean!
+  updateUser(input: PatchUserInput!): User
+}
